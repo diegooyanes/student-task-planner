@@ -85,3 +85,15 @@ section { margin-bottom: 2rem; }
   .page-container { padding-top: 2rem; }
   .page-heading h1 { font-size: 2.5rem; }
 }
+
+/* The menu is collapsed only on small screens. */
+.menu-button { background: #38516c; }
+.header-nav { display: none; width: 100%; align-items: center; }
+.header-nav.open { display: flex; }
+.nav-button { padding: 0; background: transparent; border-radius: 0; color: white; }
+.nav-button:hover { background: transparent; text-decoration: underline; }
+.header-error { max-width: 70rem; margin: 0 auto; padding: 0 1rem 1rem; }
+@media (min-width: 768px) {
+  .menu-button { display: none; }
+  .header-nav { display: flex; width: auto; }
+}
