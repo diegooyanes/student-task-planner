@@ -6,7 +6,7 @@ import { getPublicHolidays } from '../services/holidayService'
 import type { Holiday } from '../types'
 
 function Home() {
-  const { tasks } = useTaskContext()
+  const { tasks, loading: tasksLoading, error: tasksError, reloadTasks } = useTaskContext()
   const [holidays, setHolidays] = useState<Holiday[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -50,6 +50,8 @@ function Home() {
       </section>
       <section aria-labelledby="summary-heading">
         <h2 id="summary-heading">Task summary</h2>
+        {tasksLoading && <p>Loading tasks...</p>}
+        {tasksError && <div role="alert"><p>{tasksError}</p><button type="button" onClick={reloadTasks}>Retry tasks</button></div>}
         <div className="summary-grid">
           <div className="panel"><strong>{tasks.length}</strong><span>Total tasks</span></div>
           <div className="panel"><strong>{tasks.length - completedCount}</strong><span>Pending</span></div>
@@ -58,7 +60,7 @@ function Home() {
       </section>
       <section aria-labelledby="upcoming-heading">
         <h2 id="upcoming-heading">Upcoming deadlines</h2>
-        {upcomingTasks.length > 0 ? (
+        {tasksLoading || tasksError ? null : upcomingTasks.length > 0 ? (
           <div className="task-list">{upcomingTasks.map((task) => <TaskCard key={task.id} task={task} />)}</div>
         ) : <p>No upcoming tasks. Add one from the Tasks page.</p>}
       </section>
