@@ -30,7 +30,7 @@ Home, Tasks, Task Details, Profile, and Admin require login. The admin page also
    VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
    ```
 
-5. In Supabase **Authentication → URL Configuration**, set your local site URL to `http://localhost:5173` and add the final Vercel URL as a redirect URL. If email confirmation is enabled, users confirm their email before they can log in.
+5. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://student-task-planner-nine.vercel.app` and keep `http://localhost:5173/` as an allowed redirect URL for local testing. If email confirmation is enabled, users confirm their email before they can log in.
 6. Register your own account in the app. To make that account an admin, run this in the Supabase SQL Editor, replacing the email with your own registered email:
 
    ```sql
@@ -70,13 +70,13 @@ I used AI to help me understand Supabase and implement authentication and task s
 
 ## Verification
 
-Checked locally on December 2, 2026: `npm test` passed 15/15 tests, `npm run lint` passed, and `npm run build` completed. With the configured Supabase project, registration/login, task persistence after refresh, separation between two accounts, and admin editing another user's task were checked manually. The final Vercel deployment still needs verification. Updated screenshots of the local version are included below.
+Checked locally on December 2, 2026: `npm test` passed 15/15 tests, `npm run lint` passed, and `npm run build` completed. With the configured Supabase project, registration/login, task persistence after refresh, separation between two accounts, and admin editing another user's task were checked manually. On the Vercel deployment, I signed in, saw my saved tasks, refreshed the Tasks page to check they remained, and opened the Admin page with my admin account. Updated screenshots of the local version are included below.
 
 ## Deployment
 
 The app can be deployed from GitHub to Vercel. Use the repository root, build command `npm run build`, and output directory `dist`. `vercel.json` sends direct page URLs to React Router. In Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production (and Preview if needed). Redeploy after adding or changing them. Then test registration, login, task persistence, admin access, and direct page URLs on the deployed site.
 
-Live application: https://student-task-planner-nine.vercel.app/. The final deployed version still needs verification after this commit.
+Live application: https://student-task-planner-nine.vercel.app/.
 
 ## Screenshots
 
